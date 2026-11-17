@@ -320,6 +320,8 @@ class Unitcircle(Scene):
             Unwrite(new_adj)
         )
 
+        question_box = Rectangle(WHITE, ) #warp
+
         with register_font("Teachers-Medium.ttf"):
             Text.set_default(font="Teachers")
             question = Text(
@@ -2624,37 +2626,37 @@ class Preamble(Scene):
             text_dr = Text("4) Graphs", font_size=42, font="Teachers").move_to(box_dr.get_center()).set_z_index(1)
             no_ai = Text("Written, animated, and edited by humans, for humans.", font_size=32, font="Teachers").move_to([0, -2.8, 0]).set_z_index(1).scale(0.5)
 
-        self.wait()
+        self.wait(0.1)
         self.play(Write(logo_5), Write(name))
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_5)
         self.add(logo_4)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_4)
         self.add(logo_3)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_3)
         self.add(logo_2)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_2)
         self.add(logo_1)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_1)
         self.add(logo)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo)
         self.add(logo_1)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_1)
         self.add(logo)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo)
         self.add(logo_1)
-        self.wait(0.2)
+        self.wait(0.1)
         self.remove(logo_1)
         self.add(logo)
         self.play(Write(no_ai))
-        self.wait(1.5)
+        self.wait(1.18)
         self.play(Uncreate(logo), Unwrite(name), Unwrite(no_ai))
         self.wait()
 
@@ -2685,6 +2687,39 @@ class Preamble(Scene):
             Uncreate(box_dl),
             Uncreate(box_dr)
         )
+        self.wait()
+
+
+class Credits(Scene):
+    def construct(self):
+        with register_font("Teachers-Medium.ttf"):
+            title = Text("Credits", font_size=42, font="Teachers").set_x_index(1)
+            created = Text("written and animated by", font_size=42, font="Teachers").set_z_index(1).scale(0.413)
+            aiden = Text("Aiden Fong", font_size=42, font="Teachers", color="#a1de2f").set_z_index(1)
+            edited = Text("edited by", font_size=42, font="Teachers").set_z_index(1).scale(0.413)
+            nathan = Text("Nathan Lai", font_size=42, font="Teachers", color="#228c22").set_z_index(1)
+            playtested = Text("playtested by", font_size=42, font="Teachers").set_z_index(1).scale(0.413)
+            eunsung = Text("Eunsung Yoo", font_size=42, font="Teachers", color="#a4c2f4").set_z_index(1)
+            thanks = Text("special thanks", font_size=42, font="Teachers").set_z_index(1).scale(0.413)
+            community = Text("Manim Community, Adenosie", font_size=42, font="Teachers").set_z_index(1).scale(0.69)
+        title.move_to([0, 3, 0])
+        created.move_to([0, 2, 0])
+        aiden.next_to(created, DOWN, buff=0.272)
+        edited.move_to([0, 0.5, 0])
+        nathan.next_to(edited, DOWN, buff=0.272)
+        playtested.move_to([0, -1, 0])
+        eunsung.next_to(playtested, DOWN, buff=0.272)
+        thanks.move_to([0, -2.5, 0])
+        community.next_to(thanks, DOWN, buff=0.272)
+
+        self.play(Write(title))
+        self.play(Write(created), Write(aiden))
+        self.wait()
+        self.play(Write(edited), Write(nathan))
+        self.wait()
+        self.play(Write(playtested), Write(eunsung))
+        self.wait()
+        self.play(Write(thanks), Write(community))
         self.wait()
 
 
@@ -2723,19 +2758,56 @@ class RenderTest(Scene):
         }
     }
     def construct(self):
-        self.complementaries = VGroup(
-            MathTex(r"\cos \theta = \sin(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, 1, 0]),
-            MathTex(r"\csc \theta = \sec(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, 0, 0]),
-            MathTex(r"\cot \theta = \tan(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, -1, 0]),
-        ).move_to([1.8, -1.7, 0])
+        self.question_box = Rectangle(WHITE, 4.5, 5).set_fill(BLACK, 1).move_to([4, -0.5, 0])
         with register_font("Teachers-Medium.ttf"):
-            self.notice = Text(
-                "One last thing... \n\nco = complementary \n\ncosine cosecant cotangent", 
-                font_size=40, font="Teachers", t2c={"co": self.colours["cot"]}
-            )
-            self.notice.move_to([3, 1.5, 0])
-        self.add(self.complementaries, self.notice)
+            self.question = Text("Find b", font_size=48, font="Teachers").next_to(self.question_box, UP, buff=0.3)
+        self.question_tri = Polygon(
+            [0, 0, 0],
+            [math.cos(math.radians(53)), 0, 0],
+            [math.cos(math.radians(53)), math.sin(math.radians(53)), 0],
+            [0, 0, 0],
+            color=WHITE
+        ).set_fill(ORANGE, 0.7)
+        self.question_angle = Angle(Line(ORIGIN, RIGHT), Line(ORIGIN, [math.cos(math.radians(53)), math.sin(math.radians(53)), 0]), radius=0.15)
+        self.question_right = RightAngle(
+            Line([math.cos(math.radians(53)), 0, 0], [math.cos(math.radians(53)), math.sin(math.radians(53)), 0]),
+            Line([math.cos(math.radians(53)), 0, 0], ORIGIN), length=0.1
+        )
+        self.question_group = VGroup(
+            self.question_tri,
+            self.question_angle,
+            self.question_right
+        ).scale(2.5).move_to(self.question_box.get_center()).shift([0, 1.05, 0])
+        self.question_a = MathTex(r"53^{\circ}", font_size=36).next_to(self.question_angle, RIGHT, buff=0.1).shift([0, 0.1, 0])
+        self.question_b = Tex("b", font_size=36).next_to(self.question_tri, RIGHT, buff=0.2)
+        self.question_c = Tex("1.5", font_size=36).next_to(self.question_tri, LEFT, buff=-0.6)
+        self.question_ans_a = MathTex(r"\sin (53^{\circ})", r"=", r"\frac{", r"b", r"}{", r"1.5", r"}").next_to(self.question_box, DOWN, buff=-1.5)
+        self.question_ans_b = MathTex(r"1.5", r"\sin (53^{\circ})", "=", "b").next_to(self.question_box, DOWN, buff=-1.5)
+        self.question_ans_c = MathTex(r"1.5", "(0.7986)", r"\approx", "b").next_to(self.question_box, DOWN, buff=-1.5)
+        self.question_ans_d = MathTex(r"1.198", r"\approx", "b").next_to(self.question_box, DOWN, buff=-1.5)
+        self.add(self.question_box, self.question, self.question_group, self.question_a, self.question_b, self.question_c)
+        self.play(Write(self.question_ans_a))
+        self.play(TransformMatchingTex(self.question_ans_a, self.question_ans_b))
+        self.play(TransformMatchingTex(self.question_ans_b, self.question_ans_c))
+        self.play(TransformMatchingTex(self.question_ans_c, self.question_ans_d))
+
         self.wait()
+        # github = Text("Code available on Github: \nhttps://github.com/freerangemathtutors/trigonometry/").scale(0.314)
+        # self.play(FadeIn(github))
+        # self.wait()
+        # self.complementaries = VGroup(
+        #     MathTex(r"\cos \theta = \sin(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, 1, 0]),
+        #     MathTex(r"\csc \theta = \sec(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, 0, 0]),
+        #     MathTex(r"\cot \theta = \tan(90^{\circ}-\theta)", tex_to_color_map=self.colours["colour_map"]).move_to([0, -1, 0]),
+        # ).move_to([1.8, -1.7, 0])
+        # with register_font("Teachers-Medium.ttf"):
+        #     self.notice = Text(
+        #         "One last thing... \n\nco = complementary \n\ncosine cosecant cotangent", 
+        #         font_size=40, font="Teachers", t2c={"co": self.colours["cot"]}
+        #     )
+        #     self.notice.move_to([3, 1.5, 0])
+        # self.add(self.complementaries, self.notice)
+        # self.wait()
     
 
 # cast, credits scroll, deg display
