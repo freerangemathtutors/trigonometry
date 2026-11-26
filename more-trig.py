@@ -320,7 +320,54 @@ class Unitcircle(Scene):
             Unwrite(new_adj)
         )
 
-        question_box = Rectangle(WHITE, ) #warp
+        self.question_box = Rectangle(WHITE, 4.5, 5).set_fill(BLACK, 1).move_to([4, -0.5, 0]).set_z_index(19)
+        with register_font("Teachers-Medium.ttf"):
+            self.question = Text("Find b", font_size=48, font="Teachers").next_to(self.question_box, UP, buff=0.3).set_z_index(20)
+        self.question_tri = Polygon(
+            [0, 0, 0],
+            [math.cos(math.radians(53)), 0, 0],
+            [math.cos(math.radians(53)), math.sin(math.radians(53)), 0],
+            [0, 0, 0],
+            color=WHITE
+        ).set_fill(ORANGE, 0.7).set_z_index(20)
+        self.question_angle = Angle(Line(ORIGIN, RIGHT), Line(ORIGIN, [math.cos(math.radians(53)), math.sin(math.radians(53)), 0]), radius=0.15).set_z_index(20)
+        self.question_right = RightAngle(
+            Line([math.cos(math.radians(53)), 0, 0], [math.cos(math.radians(53)), math.sin(math.radians(53)), 0]),
+            Line([math.cos(math.radians(53)), 0, 0], ORIGIN), length=0.1
+        ).set_z_index(20)
+        self.question_group = VGroup(
+            self.question_tri,
+            self.question_angle,
+            self.question_right
+        ).scale(2.5).move_to(self.question_box.get_center()).shift([0, 1.05, 0]).set_z_index(20)
+        self.question_a = MathTex(r"53^{\circ}", font_size=36).next_to(self.question_angle, RIGHT, buff=0.1).shift([0, 0.1, 0]).set_z_index(20)
+        self.question_b = Tex("b", font_size=36).next_to(self.question_tri, RIGHT, buff=0.2).set_z_index(20)
+        self.question_c = Tex("1.5", font_size=36).next_to(self.question_tri, LEFT, buff=-0.6).set_z_index(20)
+        self.question_ans_a = MathTex(r"\sin (53^{\circ})", r"=", r"\frac{", r"b", r"}{", r"1.5", r"}").next_to(self.question_box, DOWN, buff=-1.5).set_z_index(20)
+        self.question_ans_b = MathTex(r"1.5", r"\sin (53^{\circ})", "=", "b").next_to(self.question_box, DOWN, buff=-1.5).set_z_index(20)
+        self.question_ans_c = MathTex(r"1.5", "(0.7986)", r"\approx", "b").next_to(self.question_box, DOWN, buff=-1.5).set_z_index(20)
+        self.question_ans_d = MathTex(r"1.198", r"\approx", "b").next_to(self.question_box, DOWN, buff=-1.5).set_z_index(20)
+        self.question_demo = Polygon(self.get_a(), self.get_b(), self.get_c(), self.get_a(), color=YELLOW).set_stroke_width(10).set_fill(ORANGE, 0.7).set_z_index(20)
+        self.play(
+            Create(self.question_box), Write(self.question), Create(self.question_group), Write(self.question_a), Write(self.question_b), Write(self.question_c)
+        )
+        self.play(Write(self.question_ans_a))
+        self.play(FadeIn(self.question_demo))
+        self.wait()
+        self.play(TransformMatchingTex(self.question_ans_a, self.question_ans_b))
+        self.play(self.question_demo.animate.scale(1.5, about_point=self.get_a()), run_time=1.5)
+        self.wait()
+        self.play(TransformMatchingTex(self.question_ans_b, self.question_ans_c))
+        self.wait(0.5)
+        self.play(TransformMatchingTex(self.question_ans_c, self.question_ans_d))
+        self.wait(2)
+        self.play(
+            Uncreate(self.question_box), Unwrite(self.question), 
+            Uncreate(self.question_group), 
+            Unwrite(self.question_a), Unwrite(self.question_b), Unwrite(self.question_c), 
+            Unwrite(self.question_ans_d), Uncreate(self.question_demo)
+        )
+        self.wait()
 
         with register_font("Teachers-Medium.ttf"):
             Text.set_default(font="Teachers")
@@ -2613,10 +2660,10 @@ class Preamble(Scene):
         logo_4 = SVGMobject("Logo (4).svg").scale(3)
         logo_5 = SVGMobject("Logo (5).svg").scale(3)
         logo = SVGMobject("Logo.svg").scale(3)
-        box_ul = Rectangle(WHITE, 1.08, 1.92).set_fill("#00FF00", 1).scale(2.7).to_corner(UL, buff=0.3).shift([0.8, 0, 0])
-        box_ur = Rectangle(WHITE, 1.08, 1.92).set_fill("#00FF02", 1).scale(2.7).to_corner(UR, buff=0.3).shift([-0.8, 0, 0])
-        box_dl = Rectangle(WHITE, 1.08, 1.92).set_fill("#00FF04", 1).scale(2.7).to_corner(DL, buff=0.3).shift([0.8, 0, 0])
-        box_dr = Rectangle(WHITE, 1.08, 1.92).set_fill("#00FF06", 1).scale(2.7).to_corner(DR, buff=0.3).shift([-0.8, 0, 0])
+        box_ul = Rectangle(WHITE, 1.08, 1.92).set_fill("#000000", 1).scale(2.7).to_corner(UL, buff=0.3).shift([0.8, 0, 0])
+        box_ur = Rectangle(WHITE, 1.08, 1.92).set_fill("#000000", 1).scale(2.7).to_corner(UR, buff=0.3).shift([-0.8, 0, 0])
+        box_dl = Rectangle(WHITE, 1.08, 1.92).set_fill("#000000", 1).scale(2.7).to_corner(DL, buff=0.3).shift([0.8, 0, 0])
+        box_dr = Rectangle(WHITE, 1.08, 1.92).set_fill("#000000", 1).scale(2.7).to_corner(DR, buff=0.3).shift([-0.8, 0, 0])
         with register_font("Teachers-Medium.ttf"):
             title = Text("Trigonometry", font_size=69, font="Teachers")
             name = Text("The Free-Range Math Tutors", font_size=69, font="Teachers").move_to([0, -2, 0]).set_z_index(1)
@@ -2687,6 +2734,131 @@ class Preamble(Scene):
             Uncreate(box_dl),
             Uncreate(box_dr)
         )
+        self.wait()
+
+
+class Speech(Scene):
+    def construct(self):
+        def husshusshuss(yap, map={}):
+            self.egg = SVGMobject("egg.svg").scale(3).move_to([-6, 0, 0])
+            self.cracked = SVGMobject("egg_cracked.svg").scale(3).move_to([-6, 0, 0])
+            self.mask = VGroup(
+                Line(self.egg.get_corner(DL), self.egg.get_corner(DR), stroke_width=10, color=BLACK),
+                Line(self.egg.get_corner(DR), self.egg.get_corner(UR), stroke_width=10, color=BLACK),
+                Line(self.egg.get_corner(UR), self.egg.get_corner(UL), stroke_width=10, color=BLACK)
+            ).set_z_index(1)
+            with register_font("Teachers-Medium.ttf"):
+                self.text = Text(yap, t2c=map, font="Teachers", font_size=42).scale(0.5)
+            self.bubble_box = RoundedRectangle(
+                corner_radius=0.25,
+                width=self.text.width + 0.613,
+                height=self.text.height + 0.413,
+                color=WHITE,
+                fill_color=BLACK,
+                fill_opacity=0.85,
+            )
+            self.tail = Polygon(
+                self.bubble_box.get_corner(DL) + UP * 0.217,
+                self.bubble_box.get_corner(DL) + LEFT * 0.217,
+                self.bubble_box.get_corner(DL) + RIGHT * 0.217,
+                stroke_opacity=0,
+                fill_color=BLACK,
+                fill_opacity=1,
+            )
+            self.tail_lines = VGroup(
+                Line(self.bubble_box.get_corner(DL) + UP * 0.217, self.bubble_box.get_corner(DL) + LEFT * 0.217),
+                Line(self.bubble_box.get_corner(DL) + LEFT * 0.217, self.bubble_box.get_corner(DL) + RIGHT * 0.217)
+            )
+            self.bubble = VGroup(self.bubble_box, self.tail, self.tail_lines, self.text).set_z_index(2)
+            self.text.move_to(self.bubble_box.get_center())
+            self.bubble.shift(self.egg.get_center() + [0.7, 0, 0] - self.bubble.get_corner(DL))
+
+        def larp():
+            self.add(self.mask)
+            self.play(Write(self.egg), FadeIn(self.bubble, shift=UP * 0.2))
+            self.wait(0.1)
+            self.remove(self.egg)
+            self.add(self.cracked)
+            self.wait(0.1)
+            self.remove(self.cracked)
+            self.add(self.egg)
+            self.wait(0.1)
+            self.remove(self.egg)
+            self.add(self.cracked)
+            self.wait(0.1)
+            self.remove(self.cracked)
+            self.add(self.egg)
+            self.wait(0.1)
+            self.remove(self.egg)
+            self.add(self.cracked)
+            self.wait(2)
+            self.play(Uncreate(self.cracked), FadeOut(self.bubble, shift=DOWN * 0.2))
+
+        husshusshuss("My name is Theta! I'll be helping out.")
+        larp()
+        self.wait()
+        husshusshuss("What happens if we scale the triangle?")
+        larp()
+        self.wait()
+        husshusshuss("Relative lengths do not change!", {"Relative": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Now to proportions...", {"proportions": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("All about comparing how big or small \none number is to another number", {"comparing": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("They're both valid ratios!", {"ratios!": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Relative lengths unchanged \nProportions unchanged \nRatios unchanged", {"Ratios": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Ratios only affected by inside angle", {"inside angle": BLUE})
+        larp()
+        self.wait()
+        husshusshuss("The three primary trigonometric ratios!", {"primary trigonometric ratios!": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Size of triangle is irrelevant!", {"Size": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("The unchanging proportions are the key here!", {"unchanging proportions": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Something special happens when hyp = 1", {"hyp = 1": GOLD})
+        larp()
+        self.wait()
+        husshusshuss("Knowing your answer in advance and scaling it", {"Knowing": BLUE, "scaling": GOLD})
+        larp()
+        self.wait()
+        husshusshuss("A small tangent for tan", {"tan": PURPLE})
+        larp()
+        self.wait()
+        husshusshuss("How does sin change as we increase theta?", {"change": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Notice why it's negative!", {"why": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Remember cos is the horizontal length!", {"horizontal length!": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("This does not change the length of each line!", {"does not": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("What could go in the missing spots?")
+        larp()
+        self.wait()
+        husshusshuss("The three reciprocal trigonometric ratios!", {"reciprocal": MAROON})
+        larp()
+        self.wait()
+        husshusshuss("Let's graph the reciprocal ratios!", {"graph": YELLOW})
+        larp()
+        self.wait()
+        husshusshuss("Thanks for watching!")
+        larp()
         self.wait()
 
 
