@@ -2739,7 +2739,7 @@ class Preamble(Scene):
 
 class Speech(Scene):
     def construct(self):
-        def husshusshuss(yap, map={}):
+        def husshusshuss(yap, map={}, grad={}):
             self.egg = SVGMobject("egg.svg").scale(3).move_to([-6, 0, 0])
             self.cracked = SVGMobject("egg_cracked.svg").scale(3).move_to([-6, 0, 0])
             self.mask = VGroup(
@@ -2747,8 +2747,9 @@ class Speech(Scene):
                 Line(self.egg.get_corner(DR), self.egg.get_corner(UR), stroke_width=10, color=BLACK),
                 Line(self.egg.get_corner(UR), self.egg.get_corner(UL), stroke_width=10, color=BLACK)
             ).set_z_index(1)
+            self.greenscreen = Rectangle("#00FF00", 10, 10, fill_color="#0000FF", fill_opacity=1, stroke_width=0)
             with register_font("Teachers-Medium.ttf"):
-                self.text = Text(yap, t2c=map, font="Teachers", font_size=42).scale(0.5)
+                self.text = Text(yap, t2c=map, t2g=grad, font="Teachers", font_size=42).scale(0.5)
             self.bubble_box = RoundedRectangle(
                 corner_radius=0.25,
                 width=self.text.width + 0.613,
@@ -2772,9 +2773,12 @@ class Speech(Scene):
             self.bubble = VGroup(self.bubble_box, self.tail, self.tail_lines, self.text).set_z_index(2)
             self.text.move_to(self.bubble_box.get_center())
             self.bubble.shift(self.egg.get_center() + [0.7, 0, 0] - self.bubble.get_corner(DL))
+            self.greenscreen.clear_updaters()
+            self.greenscreen.add_updater(lambda mob: mob.next_to(self.bubble_box, RIGHT, buff=0.3))
 
         def larp():
             self.add(self.mask)
+            self.add(self.greenscreen)
             self.play(Write(self.egg), FadeIn(self.bubble, shift=UP * 0.2))
             self.wait(0.1)
             self.remove(self.egg)
@@ -2812,7 +2816,7 @@ class Speech(Scene):
         husshusshuss("They're both valid ratios!", {"ratios!": YELLOW})
         larp()
         self.wait()
-        husshusshuss("Relative lengths unchanged \nProportions unchanged \nRatios unchanged", {"Ratios": YELLOW})
+        husshusshuss("Relative lengths unchanged... \nProportions unchanged... \nRatios unchanged", {"Ratios": YELLOW})
         larp()
         self.wait()
         husshusshuss("Ratios only affected by inside angle", {"inside angle": BLUE})
@@ -2857,7 +2861,7 @@ class Speech(Scene):
         husshusshuss("Let's graph the reciprocal ratios!", {"graph": YELLOW})
         larp()
         self.wait()
-        husshusshuss("Thanks for watching!")
+        husshusshuss("Thanks for watching!", grad={"Thanks for watching!": ("#a1de2f", "#228c22", "#a4c2f4")})
         larp()
         self.wait()
 
